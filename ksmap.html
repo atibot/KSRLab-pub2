@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Koushinntou, Tokyo</title>
+    <meta charset="utf-8">
+    <style>
+        #gmap {
+            height: 800px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="gmap"></div>
+    <script type="text/javascript" src="maps.js"></script>
+    <script
+        src="https://maps.googleapis.com/maps/api/js?language=ja&region=JP&key=********************&callback=initialize"
+        async defer></script>
+    <script>
+        //fetch jsondata from the server
+        /*
+        async function myFetch() {
+            const response = await fetch("http://localhost/selfphp/kslab/jsondata.json");
+            const jsondata = await response.json();
+            //console.log(jsondata);
+            initMap(jsondata);
+        }
+        function initialize() {
+            myFetch();
+        }
+        */
+        function initialize() {
+            //console.log(location.pathname);
+            path = location.pathname;
+            lpath = path.split("/");
+            lpath[lpath.length-1] = "jsondata.json";
+            path = lpath.join("/");
+            //console.log(`https://${location.hostname}${path}`);
+            fetch(`https://${location.hostname}${path}`, {cache: "no-cache"}) //https for production
+                .then(response => response.json())
+                .then(jsondata => {
+                    //console.log(jsondata);
+                    initMap(jsondata);
+                });
+        
+        }
+        
+
+    </script>
+</body>
+
+</html>
